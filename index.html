@@ -12,10 +12,10 @@
 <style>
 :root{--navy:#19375f;--blue:#7898c3;--pale:#edf4fb;--gold:#b99550;--ink:#24334a;--white:#fffdf9}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--pale);color:var(--ink);font-family:Montserrat, sans-serif}
-button,a{font:inherit}.hero{min-height:100svh;display:grid;place-items:center;padding:28px 16px;position:relative;overflow:hidden;background:radial-gradient(ellipse at 10% 15%,#fff 0,transparent 38%),radial-gradient(ellipse at 90% 80%,#d5e5f5 0,transparent 42%),linear-gradient(145deg,#f9f7f1,#e5eff9)}
+button,a{font:inherit}.hero{min-height:100svh;display:grid;place-items:center;padding:28px 16px;position:relative;overflow:hidden;background:linear-gradient(145deg,rgba(237,244,251,.78),rgba(229,239,249,.84)),url("assets/romantic-blur-background.jpg") center/cover fixed}
 .hero:before,.hero:after{content:"✿";position:absolute;color:#b9cbe0;opacity:.42;font-size:clamp(100px,20vw,230px);pointer-events:none}.hero:before{top:-45px;left:-25px}.hero:after{bottom:-75px;right:-20px}
 .envelope-wrap{width:min(100%,540px);perspective:1200px;position:relative;z-index:1}
-.envelope{min-height:620px;background:rgba(255,253,249,.93);border:1px solid #d6bd86;box-shadow:0 24px 70px #243d5b22;position:relative;padding:34px 26px 30px;text-align:center;overflow:hidden}
+.envelope{min-height:620px;background:rgba(255,253,249,.95);backdrop-filter:blur(8px);border:1px solid #d6bd86;box-shadow:0 24px 70px #243d5b22;position:relative;padding:34px 26px 30px;text-align:center;overflow:hidden}
 .envelope:before{content:"";position:absolute;inset:10px;border:1px solid #d9c99f;pointer-events:none}
 .cross{font-size:40px;color:var(--gold);margin:2px 0 8px}.eyebrow{letter-spacing:.25em;text-transform:uppercase;font-size:10px;color:var(--gold)}
 .script{font-family:"Great Vibes",cursive;color:var(--navy);font-weight:400}.names{font-size:clamp(42px,10vw,66px);line-height:1.05;margin:18px 0 4px}.amp{font-family:"Cormorant Garamond",serif;color:var(--gold);font-size:30px;margin:2px}
@@ -28,10 +28,27 @@ button,a{font:inherit}.hero{min-height:100svh;display:grid;place-items:center;pa
 .content{max-width:960px;margin:auto;padding:68px 20px}.section{text-align:center;margin:0 auto 60px}.section h2{font:500 42px "Cormorant Garamond",serif;color:var(--navy);margin:8px 0}.section .script{font-size:42px}.lead{font:20px "Cormorant Garamond",serif;line-height:1.5}
 .details{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:28px 0}.detail{background:#fffdf9;border:1px solid #d8c79f;padding:24px 16px;min-height:150px;display:flex;flex-direction:column;justify-content:center;gap:10px}.detail .symbol{font-size:25px;color:var(--gold)}.detail strong{font:600 16px "Cormorant Garamond",serif;color:var(--navy)}.detail span{font-size:12px;line-height:1.6}
 .countdown{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin:26px 0}.timebox{background:#fffdf9;border:1px solid #d8c79f;min-width:78px;padding:14px 10px}.timebox b{display:block;font:600 30px "Cormorant Garamond",serif;color:var(--navy)}.timebox small{font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:#68768b}
+.couple-portrait-wrap{width:min(78vw,360px);margin:30px auto 32px;padding:9px;background:linear-gradient(145deg,#fffefa,#f8f4e9);border:1px solid #cdb77f;box-shadow:0 18px 42px #19375f24,0 3px 9px #b9955020;border-radius:3px;animation:portraitFloat 5.5s ease-in-out infinite;overflow:hidden}
+.couple-portrait{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:center center;border-radius:1px;animation:portraitBreath 16s ease-in-out infinite alternate}
+@keyframes portraitFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+@keyframes portraitBreath{from{transform:scale(1)}to{transform:scale(1.055)}}
+@media(prefers-reduced-motion:reduce){.couple-portrait-wrap,.couple-portrait{animation:none!important}}
+
+.photo-story{position:relative;isolation:isolate;overflow:hidden;padding:36px 18px 42px;background:rgba(255,253,249,.62);border:1px solid #d8c79f;box-shadow:0 18px 45px #19375f12}
+.photo-story:before{content:"";position:absolute;inset:-25px;z-index:-1;background:url("assets/romantic-blur-background.jpg") center/cover;filter:blur(13px);opacity:.32;transform:scale(1.08)}
+.photo-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;max-width:720px;margin:25px auto 0}
+.photo-card{margin:0;padding:7px;background:#fffdf9;border:1px solid #d6c18d;box-shadow:0 12px 30px #19375f20;overflow:hidden}
+.photo-card img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;object-position:center center;transform:scale(1.035);animation:photoDrift 18s ease-in-out infinite alternate}
+.photo-card:nth-child(2) img{animation-delay:-4s}.photo-card:nth-child(3) img{animation-delay:-8s}.photo-card:nth-child(4) img{animation-delay:-12s}
+.photo-card figcaption{padding:10px 4px 5px;font:italic 17px "Cormorant Garamond",serif;color:var(--navy);text-align:center}
+@keyframes photoDrift{from{transform:scale(1.035)}to{transform:scale(1.11)}}
+@media(max-width:430px){.photo-grid{gap:10px}.photo-card{padding:5px}.photo-card figcaption{font-size:15px}}
+@media(prefers-reduced-motion:reduce){.photo-card img{animation:none!important;transform:none}}
 .parents{font:19px "Cormorant Garamond",serif;line-height:1.55}.schedule{max-width:620px;margin:24px auto;text-align:left}.event{display:grid;grid-template-columns:95px 1fr;gap:18px;padding:17px 0;border-bottom:1px solid #d7c79f}.event time{color:var(--gold);font-size:12px;letter-spacing:.1em}.event strong{font:600 20px "Cormorant Garamond",serif;color:var(--navy)}
 .venue-box{background:#fffdf9;border:1px solid #d8c79f;padding:28px 20px;max-width:650px;margin:auto}.venue-box h3{font:600 25px "Cormorant Garamond",serif;color:var(--navy);margin:0 0 8px}
 .people{font:19px "Cormorant Garamond",serif;line-height:1.8}.contact{font-size:17px;color:var(--navy);font-weight:600;text-decoration:none}
 .actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:22px}.action.secondary{background:transparent;color:var(--navy)}
+.gift-note{text-align:center;padding:34px 22px 38px;background:linear-gradient(180deg,#edf4fb,#e7eff8);color:#19375f;font:italic clamp(22px,4vw,27px) "Cormorant Garamond",serif;line-height:1.5;max-width:760px;margin:12px auto 8px;border-top:1px solid #d8c79f;border-bottom:1px solid #d8c79f}.gift-ornament{color:var(--gold);font-style:normal;font-size:20px}.gift-signoff{display:inline-block;margin-top:12px;color:var(--gold);font:500 10px Montserrat,sans-serif;letter-spacing:.18em;text-transform:uppercase}
 footer{text-align:center;padding:35px 20px;background:#dfeaf5;color:#536985;font-size:10px;letter-spacing:.14em;text-transform:uppercase}
 .music-toggle{position:fixed;right:16px;bottom:16px;z-index:5;border:1px solid var(--gold);background:#fffdf0;color:var(--navy);border-radius:30px;padding:11px 15px;box-shadow:0 5px 18px #1b355522;font-size:11px;cursor:pointer}
 .hidden{display:none!important}
@@ -63,6 +80,9 @@ footer{text-align:center;padding:35px 20px;background:#dfeaf5;color:#536985;font
  <section class="section">
   <div class="eyebrow">A day blessed by love</div>
   <h2 class="script">Dijo &amp; Mary</h2>
+  <figure class="couple-portrait-wrap">
+   <img class="couple-portrait" src="assets/couple-portrait.jpg" alt="Dijo and Mary together, portrait photograph" loading="lazy">
+  </figure>
   <p class="lead">Two hearts, one promise, and a lifetime blessed by God.<br>We would be honoured to have you with us.</p>
   <div class="rule"></div>
   <div class="eyebrow">The wedding day</div>
@@ -76,10 +96,23 @@ footer{text-align:center;padding:35px 20px;background:#dfeaf5;color:#536985;font
   </div>
  </section>
 
+
+ <section class="section photo-story">
+  <div class="eyebrow">Little moments, forever memories</div>
+  <h2 class="script">Our Story in Pictures</h2>
+  <p class="lead">A few beautiful moments from our journey together.</p>
+  <div class="photo-grid">
+   <figure class="photo-card"><img src="assets/moment-ring.jpg" alt="A close-up of the engagement ring, with the couple softly in the background" loading="lazy"><figcaption>A promise, forever</figcaption></figure>
+   <figure class="photo-card"><img src="assets/moment-waterfall.jpg" alt="Dijo and Mary sharing a happy moment by the waterfall" loading="lazy"><figcaption>Side by side</figcaption></figure>
+   <figure class="photo-card"><img src="assets/moment-together.jpg" alt="Dijo and Mary smiling together by the waterfall" loading="lazy"><figcaption>Every moment with you</figcaption></figure>
+   <figure class="photo-card"><img src="assets/moment-embrace.jpg" alt="Dijo and Mary embracing by the waterfall" loading="lazy"><figcaption>My favourite place is with you</figcaption></figure>
+  </div>
+ </section>
+
  <section class="section">
   <div class="eyebrow">With the blessings of</div><h2>Our Families</h2>
   <div class="details">
-   <div class="detail"><div class="symbol">❦</div><strong>Bridegroom's family</strong><span>Mr. Joseph K P<br>&amp; Mrs. Delila Joseph<br>Konnoth House, Pawathil Road,<br>Ayyappankavu</span></div>
+   <div class="detail"><div class="symbol">❦</div><strong>Groom's family</strong><span>Mr. Joseph K P<br>&amp; Mrs. Delila Joseph<br>Konnoth House, Pawathil Road,<br>Ayyappankavu</span></div>
    <div class="detail"><div class="symbol">♡</div><strong>Bride's family</strong><span>Mr. Freddy Rebello<br>&amp; Rani Freddy<br>Kainattu House,<br>Perumpilly, Ernakulam</span></div>
    <div class="detail"><div class="symbol">✝</div><strong>In God's grace</strong><span>As they unite in Christ through the Sacrament of Holy Matrimony.</span></div>
   </div>
@@ -105,21 +138,24 @@ footer{text-align:center;padding:35px 20px;background:#dfeaf5;color:#536985;font
 
  <section class="section">
   <div class="eyebrow">Sharing happiness</div><h2>With love from</h2>
-  <div class="people">Fr. Antony Rebello<br>Emily Slanisa Rebello<br>Lijoy Thankachan<br>Anton Francis Lijoy</div>
+  <div class="people">Dinoj Peter K J<br>Juliet Raju M</div>
   <div class="rule"></div>
   <p class="lead">We look forward to celebrating this blessed occasion with you.</p>
-  <a class="contact" href="tel:+919744136186">☎ &nbsp;+91 9744136186</a>
+  <a class="contact" href="tel:+919539709149">☎ &nbsp;+91 9539709149</a>
   <div class="actions">
    <a class="action" id="whatsappShare" target="_blank" rel="noopener" href="#">Share invitation on WhatsApp</a>
    <button class="action secondary" id="calendarBtn">Add to calendar</button>
   </div>
  </section>
+ <div class="gift-note"><span class="gift-ornament">✦</span><br>Your presence would be the greatest gift we could receive!<br><span class="gift-signoff">With love, Dijo &amp; Mary</span></div>
 </main>
 <footer>With God's blessings · Dijo Sebastian KJ &amp; Mary Sandra Rebello · 12 January 2027</footer>
-<button class="music-toggle" id="musicBtn" aria-pressed="false">♫ Play soft instrumental</button>
+<audio id="weddingAudio" preload="auto" playsinline><source src="assets/wedding-song.mp3" type="audio/mpeg"></audio>
+<button class="music-toggle" id="musicBtn" aria-pressed="false">♫ Play wedding song</button>
 <script>
 const hero=document.querySelector('.hero'), invitation=document.getElementById('invitation');
 document.getElementById('openInvite').addEventListener('click',()=>{
+ if (weddingAudio.paused) playWeddingSong(!songStarted);
  hero.classList.add('opened'); invitation.classList.remove('hidden');
  setTimeout(()=>invitation.scrollIntoView({behavior:'smooth',block:'start'}),220);
 });
@@ -132,16 +168,51 @@ document.getElementById('calendarBtn').addEventListener('click',()=>{
  const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Dijo and Mary Wedding//EN','BEGIN:VEVENT','UID:dijo-mary-wedding-20270112@example.com','DTSTAMP:20261205T000000Z','DTSTART;TZID=Asia/Kolkata:20270112T163000','SUMMARY:Wedding of Dijo Sebastian KJ and Mary Sandra Rebello','LOCATION:Holy Family Catholic Church, Perumpilly, Narakkal P.O.','DESCRIPTION:Reception at Parish Hall, Holy Family Convention Centre.','END:VEVENT','END:VCALENDAR'].join('\r\n');
  const blob=new Blob([ics],{type:'text/calendar;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='Dijo-Mary-Wedding.ics';a.click();URL.revokeObjectURL(url);
 });
-// Original, locally synthesised gentle ambient tones. Audio begins only after the visitor taps Play.
-let audioCtx=null, nodes=[], playing=false;
-function startMusic(){
- audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();
- const master=audioCtx.createGain();master.gain.value=.045;master.connect(audioCtx.destination);
- [261.63,329.63,392.00].forEach((freq,i)=>{const osc=audioCtx.createOscillator(),gain=audioCtx.createGain();osc.type='sine';osc.frequency.value=freq;gain.gain.value=[.38,.22,.16][i];osc.connect(gain);gain.connect(master);osc.start();nodes.push(osc,gain);});
- nodes.push(master);playing=true;document.getElementById('musicBtn').textContent='♫ Pause instrumental';document.getElementById('musicBtn').setAttribute('aria-pressed','true');
+// Uploaded wedding song: begin at approximately 00:16, near the requested lyric.
+const weddingAudio = document.getElementById('weddingAudio');
+const musicBtn = document.getElementById('musicBtn');
+const songStartSeconds = 16;
+let songStarted = false;
+
+function updateMusicButton() {
+  const isPlaying = !weddingAudio.paused && !weddingAudio.ended;
+  musicBtn.textContent = isPlaying ? '♫ Pause music' : (songStarted ? '♫ Play music' : '♫ Play wedding song');
+  musicBtn.setAttribute('aria-pressed', String(isPlaying));
 }
-function stopMusic(){if(audioCtx){audioCtx.close();audioCtx=null;}nodes=[];playing=false;document.getElementById('musicBtn').textContent='♫ Play soft instrumental';document.getElementById('musicBtn').setAttribute('aria-pressed','false');}
-document.getElementById('musicBtn').addEventListener('click',()=>{if(playing)stopMusic();else startMusic();});
+
+async function playWeddingSong(fromStart = false) {
+  try {
+    if (fromStart || !songStarted) {
+      weddingAudio.currentTime = songStartSeconds;
+      songStarted = true;
+    }
+    await weddingAudio.play();
+    updateMusicButton();
+  } catch (error) {
+    // Audible autoplay is restricted by many browsers until the visitor interacts.
+    musicBtn.textContent = '♫ Tap to play wedding song';
+    musicBtn.setAttribute('aria-pressed', 'false');
+  }
+}
+
+musicBtn.addEventListener('click', async () => {
+  if (!weddingAudio.paused) {
+    weddingAudio.pause();
+    updateMusicButton();
+  } else {
+    await playWeddingSong(!songStarted);
+  }
+});
+weddingAudio.addEventListener('play', updateMusicButton);
+weddingAudio.addEventListener('pause', updateMusicButton);
+weddingAudio.addEventListener('ended', () => {
+  songStarted = false;
+  updateMusicButton();
+});
+
+// Attempt autoplay on page load. If blocked, retry when the visitor opens the invitation.
+window.addEventListener('load', () => playWeddingSong(true), { once: true });
+
 </script>
 </body>
 </html>
